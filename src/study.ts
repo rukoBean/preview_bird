@@ -1,11 +1,8 @@
 import { shallowRef } from 'vue'
-import { catalog, type CatalogBird } from './practice'
+import { birdsByRecordCount } from './practice'
 
 const storageKey = 'shijiu:mastered-birds:v1'
-const totalRecords = (bird: CatalogBird) => Object.values(bird.years).reduce<number>((sum, count) => sum + (count ?? 0), 0)
-
-export const studyBirds = catalog.filter((bird) => bird.images.length || bird.audios.length)
-  .sort((a, b) => totalRecords(b) - totalRecords(a) || a.nameZh.localeCompare(b.nameZh, 'zh-CN'))
+export const studyBirds = birdsByRecordCount.filter((bird) => bird.images.length || bird.audios.length)
 
 function readMastered(): Set<string> {
   try {

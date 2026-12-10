@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import YearCounts from './components/YearCounts.vue'
 import SpeciesGallery from '@/components/SpeciesGallery.vue'
 import type { CatalogBird } from './practice'
 
-defineProps<{ bird: CatalogBird; showMedia?: boolean; showExtras?: boolean }>()
+defineProps<{ bird: CatalogBird; showMedia?: boolean; showExtras?: boolean; recordsFirst?: boolean }>()
 
-const years = [2024, 2025, 2026]
 const migrations = new Set(['resident', 'summer', 'winter', 'passage', 'migrant', 'vagrant'])
 const { t } = useI18n()
 </script>
@@ -16,6 +16,10 @@ const { t } = useI18n()
       <h2>{{ bird.nameZh }}</h2>
       <p class="taxonomy"><i>{{ bird.nameSci }}</i> · {{ bird.family }}</p>
     </header>
+    <div v-if="recordsFirst" class="prediction-records">
+      <h3>{{ t('shijiu.records') }}</h3>
+      <YearCounts :bird="bird" />
+    </div>
     <SpeciesGallery v-if="showMedia" :key="bird.id" :bird="bird" :show-extras="showExtras" />
     <p v-if="bird.description" class="description">{{ bird.description }}</p>
     <dl v-if="bird.habitat || bird.habits || bird.migration" class="facts">
@@ -25,8 +29,6 @@ const { t } = useI18n()
         <dt>{{ t('shijiu.migration') }}</dt><dd>{{ t(`shijiu.migrations.${bird.migration}`) }}</dd>
       </template>
     </dl>
-    <dl class="year-counts" :aria-label="t('shijiu.records')">
-      <div v-for="year in years" :key="year"><dt>{{ t('shijiu.year', { year }) }}</dt><dd>{{ bird.years[year] ?? '—' }}</dd></div>
-    </dl>
+    <YearCounts v-if="!recordsFirst" :bird="bird" />
   </section>
 </template>

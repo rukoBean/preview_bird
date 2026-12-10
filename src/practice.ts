@@ -1,5 +1,5 @@
 import { ref } from 'vue'
-import snapshot from '../data/shijiu.json'
+import data from 'virtual:shijiu-catalog'
 import type { BankSpecies } from '@/core/bank'
 import { buildNameQuestions, buildQuestions, speciesPlayable } from '@/core/questionEngine'
 import type { MediaType, Tier } from '@/types'
@@ -14,9 +14,9 @@ export interface CatalogBird extends BankSpecies {
   description: string
 }
 
-const data = snapshot as { catalog: CatalogBird[]; distractors: BankSpecies[] }
-
 export const catalog = [...data.catalog].sort((a, b) => a.nameZh.localeCompare(b.nameZh, 'zh-CN'))
+const totalRecords = (bird: CatalogBird) => Object.values(bird.years).reduce<number>((sum, count) => sum + (count ?? 0), 0)
+export const birdsByRecordCount = [...catalog].sort((a, b) => totalRecords(b) - totalRecords(a))
 export const catalogById = new Map(catalog.map((bird) => [bird.id, bird]))
 const distractors = [...data.catalog, ...data.distractors]
 export const interferenceAudio = data.catalog.flatMap((bird) =>

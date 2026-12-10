@@ -13,6 +13,7 @@ const { t } = useI18n()
         {{ t('shijiu.place') }}
       </RouterLink>
       <nav :aria-label="t('shijiu.navigation')">
+        <RouterLink to="/" :class="{ 'router-link-active': $route.path === '/predict' }">{{ t('prediction.mode') }}</RouterLink>
         <RouterLink to="/quiz/image">{{ t('shijiu.image') }}</RouterLink>
         <RouterLink to="/quiz/audio">{{ t('shijiu.audio') }}</RouterLink>
         <RouterLink to="/study">{{ t('shijiu.study') }}</RouterLink>

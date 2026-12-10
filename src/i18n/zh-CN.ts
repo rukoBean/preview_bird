@@ -26,6 +26,15 @@ export default {
     emptySearch: '没有符合的鸟种。', reviewImage: '看图复习', reviewAudio: '听音复习',
     noMistakes: '暂无错题。', goToQuiz: '去答题',
   },
+  prediction: {
+    mode: '预测', title: '12月19日石臼湖鸟类预测',
+    rules: '你认为 12 月 19 日能在石臼湖见到这种鸟吗？查看往年记录、照片和录音后，选择「会出现」或「不会出现」。选择会保存在当前浏览器，之后可以修改，也可以导出预计不会出现的鸟种名单。',
+    progress: '已预测 {count} / {total} 种', start: '开始预测', resume: '继续预测', results: '查看预测结果',
+    filters: '预测状态', pending: '尚未预测', present: '预测会出现', absent: '预测不会出现',
+    yes: '会出现', no: '不会出现', undo: '撤回预测', complete: '已完成全部预测。',
+    empty: { pending: '所有鸟种都已预测。', present: '暂无预测会出现的鸟种。', absent: '暂无预测不会出现的鸟种。' },
+    export: '导出预计不会出现的鸟种（CSV）', storageError: '浏览器无法保存此次更改，关闭页面后可能丢失。',
+  },
   study: {
     filters: '熟记筛选',
     all: '全部', unmastered: '未熟记', mastered: '已熟记',
